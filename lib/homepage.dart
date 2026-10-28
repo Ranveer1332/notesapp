@@ -14,7 +14,7 @@ class Homepage extends StatelessWidget {
             style: GoogleFonts.lato(fontSize:30 ,fontWeight: FontWeight(1000),color: Color.fromRGBO(212, 175, 55, 1)),
           ),
         )
-      ),
+      ), 
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: Column(
@@ -31,7 +31,7 @@ class Homepage extends StatelessWidget {
               children: [
                 IconButton(onPressed: (){}, icon: Icon(Icons.arrow_downward)),
                 Text("Date Modified",style: TextStyle(fontSize:17),),
-                
+
               ],
             )
           ],
