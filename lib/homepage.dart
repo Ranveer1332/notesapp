@@ -1,8 +1,19 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class Homepage extends StatelessWidget {
+class Homepage extends StatefulWidget {
   const Homepage({super.key});
+
+  @override
+  State<Homepage> createState() => _HomepageState();
+}
+
+class _HomepageState extends State<Homepage> {
+  final List<String> dropOptions =[
+    'Date Modified','Date Created'
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +25,7 @@ class Homepage extends StatelessWidget {
             style: GoogleFonts.lato(fontSize:30 ,fontWeight: FontWeight(1000),color: Color.fromRGBO(212, 175, 55, 1)),
           ),
         )
-      ), 
+      ),
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: Column(
@@ -31,7 +42,19 @@ class Homepage extends StatelessWidget {
               children: [
                 IconButton(onPressed: (){}, icon: Icon(Icons.arrow_downward)),
                 Text("Date Modified",style: TextStyle(fontSize:17),),
+                DropdownButton(items: dropOptions.map((e) {
+                  return DropdownMenuItem(
+                      value: e,
+                      child: Text(e) );
+                }).toList(),
+                    onChanged: (String? newValue){
+                  if(newValue != null){
+                    setState(() {
 
+                    });
+                  }
+    }
+    ),
               ],
             )
           ],
