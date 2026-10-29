@@ -1,5 +1,7 @@
 
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -14,6 +16,7 @@ class _HomepageState extends State<Homepage> {
   final List<String> dropOptions =[
     'Date Modified','Date Created'
   ];
+  String dropdownValue = 'Date Modified';
 
   @override
   Widget build(BuildContext context) {
@@ -39,22 +42,27 @@ class _HomepageState extends State<Homepage> {
             ),
             ),
             Row(
-              children: [
+              children: <Widget>[
                 IconButton(onPressed: (){}, icon: Icon(Icons.arrow_downward)),
-                Text("Date Modified",style: TextStyle(fontSize:17),),
-                DropdownButton(items: dropOptions.map((e) {
-                  return DropdownMenuItem(
-                      value: e,
-                      child: Text(e) );
-                }).toList(),
-                    onChanged: (String? newValue){
-                  if(newValue != null){
-                    setState(() {
+                DropdownButton(
+                  value: dropdownValue,
+                  items: dropOptions.map((e)
 
-                    });
+                {
+                    return DropdownMenuItem(
+                        value: e,
+                        child: Text(e) );
                   }
-    }
-    ),
+                  ).toList(),
+                      onChanged: (String? newValue){
+                    if(newValue != null){
+                      setState(() {
+
+                      });
+                    }
+                      },
+                ),
+
               ],
             )
           ],
