@@ -15,6 +15,10 @@ class MyApp extends StatelessWidget {
       title: 'Clarity',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        inputDecorationTheme: InputDecorationTheme(
+          hintStyle: TextStyle(fontSize: 40),
+        )
+
       ),
       home: const Homepage(),
     );
