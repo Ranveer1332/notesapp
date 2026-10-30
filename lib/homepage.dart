@@ -20,7 +20,10 @@ class _HomepageState extends State<Homepage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 0, 12, 0),
             child: Container(
-              decoration: BoxDecoration(color: Color.fromRGBO(59, 59, 59, 1),borderRadius: BorderRadius.all(Radius.circular(7))),
+              decoration: BoxDecoration(
+                color: Color.fromRGBO(59, 59, 59, 1),
+                borderRadius: BorderRadius.all(Radius.circular(7)),
+              ),
               child: IconButton(
                 onPressed: () {},
                 icon: Icon(
@@ -86,20 +89,33 @@ class _HomepageState extends State<Homepage> {
               ],
             ),
             Expanded(
-              child: GridView.builder(gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2,crossAxisSpacing: 4),itemCount: 4, itemBuilder: (context, index) {
-                return Container(
-                  child:Column(
-                    children: [
-                      Text('This is Title'),
-                      Row(
-
-                      )
-                    ],
-                  )
-
-                );
-              },),
-            )
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 4,
+                ),
+                itemCount: 4,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Color.fromRGBO(1, 1, 1, 1),width: 2),
+                    ),
+                    child: Column(
+                      children: [
+                        Text('This is Title'),
+                        Row(
+                            children: [
+                            Text("content"),
+                            ]
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
