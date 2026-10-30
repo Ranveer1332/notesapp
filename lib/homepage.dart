@@ -88,11 +88,13 @@ class _HomepageState extends State<Homepage> {
                 IconButton(onPressed: () {}, icon: Icon(Icons.sort_sharp)),
               ],
             ),
+            SizedBox(height: 12,),
             Expanded(
               child: GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 4,
+                  mainAxisSpacing: 4,
                 ),
                 itemCount: 4,
                 itemBuilder: (context, index) {
@@ -100,14 +102,16 @@ class _HomepageState extends State<Homepage> {
                     margin: EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Color.fromRGBO(1, 1, 1, 1),width: 2),
+                      border: Border.all(color: Color.fromRGBO(212, 175, 55, 1),width: 3),
                     ),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('This is Title'),
+                        Text('This is Title of the Note',style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
                         Row(
-                            children: [
-                            Text("content"),
+                              children: [
+                              Text("content"),
+                              IconButton(onPressed: (){}, icon: Icon(Icons.delete))
                             ]
                         ),
                       ],
