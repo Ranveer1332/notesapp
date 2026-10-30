@@ -96,7 +96,7 @@ class _HomepageState extends State<Homepage> {
                   crossAxisSpacing: 4,
                   mainAxisSpacing: 4,
                 ),
-                itemCount: 4,
+                 itemCount: 10,
                 itemBuilder: (context, index) {
                   return Container(
                     margin: EdgeInsets.all(3),
@@ -105,14 +105,19 @@ class _HomepageState extends State<Homepage> {
                       border: Border.all(color: Color.fromRGBO(212, 175, 55, 1),width: 3),
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('This is Title of the Note',style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
                         Row(
                               children: [
                               Text("content"),
-                              IconButton(onPressed: (){}, icon: Icon(Icons.delete))
                             ]
+                        ),
+                        Text("Some other text"),
+                        SizedBox(height: 63,),
+                        Row(
+                        children: [
+                          Text("30 Oct,2026"),
+                          IconButton(onPressed: (){}, icon: Icon(Icons.delete),)]
                         ),
                       ],
                     ),
@@ -122,7 +127,9 @@ class _HomepageState extends State<Homepage> {
             ),
           ],
         ),
+
       ),
+
     );
   }
 }
