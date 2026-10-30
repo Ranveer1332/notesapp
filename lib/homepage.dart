@@ -88,7 +88,7 @@ class _HomepageState extends State<Homepage> {
                 IconButton(onPressed: () {}, icon: Icon(Icons.sort_sharp)),
               ],
             ),
-            SizedBox(height: 12,),
+            SizedBox(height: 12),
             Expanded(
               child: GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -96,28 +96,42 @@ class _HomepageState extends State<Homepage> {
                   crossAxisSpacing: 4,
                   mainAxisSpacing: 4,
                 ),
-                 itemCount: 10,
+                itemCount: 10,
                 itemBuilder: (context, index) {
                   return Container(
                     margin: EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Color.fromRGBO(212, 175, 55, 1),width: 3),
+                      border: Border.all(
+                        color: Color.fromRGBO(212, 175, 55, 1),
+                        width: 3,
+                      ),
                     ),
                     child: Column(
                       children: [
-                        Text('This is Title of the Note',style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
-                        Row(
-                              children: [
-                              Text("content"),
-                            ]
+                        Text(
+                          'This is Title of the Note',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
+                        Row(children: [Text("content")]),
                         Text("Some other text"),
-                        SizedBox(height: 63,),
+                        Spacer(),
                         Row(
-                        children: [
-                          Text("30 Oct,2026"),
-                          IconButton(onPressed: (){}, icon: Icon(Icons.delete),)]
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text("30 Oct,2026"),
+                            ),
+                            IconButton(
+                              onPressed: () {},
+                              icon: Icon(Icons.delete),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -127,9 +141,13 @@ class _HomepageState extends State<Homepage> {
             ),
           ],
         ),
-
       ),
-
+      floatingActionButton: FloatingActionButton.large(
+          backgroundColor: Color.fromRGBO(212, 175, 55, 1),
+          onPressed: () {
+      },
+      child: Icon(Icons.add,size: 40,color: Color.fromRGBO(255,255,255,1),),
+      ),
     );
   }
 }
