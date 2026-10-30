@@ -42,7 +42,6 @@ class _HomepageState extends State<Homepage> {
             style: GoogleFonts.lato(
               fontSize: 30,
               fontWeight: FontWeight(1000),
-              color: Color.fromRGBO(212, 175, 55, 1),
             ),
           ),
         ),

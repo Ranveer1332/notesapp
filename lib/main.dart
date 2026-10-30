@@ -14,18 +14,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Clarity',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFFD4AF37), // Your gold color accent
-        primary: const Color(0xFFD4AF37),
-        surface: const Color(0xFF3B3B3B),   // Your dark background gray
-        ),
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        inputDecorationTheme: InputDecorationTheme(
+          hintStyle: TextStyle(fontSize: 40),
+        )
 
-
-      textTheme: const TextTheme(
-        headlineLarge: TextStyle(fontSize: 30, fontWeight: FontWeight.bold), // Your app bar title style
-        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),    // Your note card title style
-        bodyMedium: TextStyle(fontSize: 14),                                 // Note content
-      ),
       ),
       home: const Homepage(),
     );
