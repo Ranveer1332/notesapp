@@ -92,7 +92,6 @@ class _LoginpageState extends State<Loginpage> {
                 fillColor: Colors.white,
                 filled: true,
                 focusedBorder: OutlineInputBorder(
-
                   borderSide: BorderSide(
                     color: Color.fromRGBO(212, 175, 55, 1),
                     width: 3,
@@ -109,8 +108,26 @@ class _LoginpageState extends State<Loginpage> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
+                suffixIcon: IconButton(onPressed: (){}, icon: Icon(Icons.remove_red_eye_outlined))
               ),
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SizedBox(child: ElevatedButton(onPressed: (){}, child: Text("Create My Account"),style: ElevatedButton.styleFrom(backgroundColor: Color.fromRGBO(212, 175, 55, 1),foregroundColor: Colors.white,minimumSize: Size(double.infinity, 60)))),
+          ),
+          SizedBox(height:30),
+          Row(
+            children: [
+              Expanded(child: Divider()),
+              Text("Or register with"),
+              Expanded(child: Divider()),
+            ]
+          ),
+          Row(
+            children: [
+
+            ],
           ),
         ],
       ),
