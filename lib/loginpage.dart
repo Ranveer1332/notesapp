@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
@@ -14,7 +15,7 @@ class _LoginpageState extends State<Loginpage> {
     return Scaffold(
       body: Column(
         children: [
-          SizedBox(height: 200),
+          SizedBox(height: 150),
           Center(
             child: Text(
               "Register",
@@ -108,26 +109,72 @@ class _LoginpageState extends State<Loginpage> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
-                suffixIcon: IconButton(onPressed: (){}, icon: Icon(Icons.remove_red_eye_outlined))
+                suffixIcon: IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.remove_red_eye_outlined),
+                ),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: SizedBox(child: ElevatedButton(onPressed: (){}, child: Text("Create My Account"),style: ElevatedButton.styleFrom(backgroundColor: Color.fromRGBO(212, 175, 55, 1),foregroundColor: Colors.white,minimumSize: Size(double.infinity, 60)))),
+            child: SizedBox(
+              child: ElevatedButton(
+                onPressed: () {},
+                child: Text("Create My Account"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color.fromRGBO(212, 175, 55, 1),
+                  foregroundColor: Colors.white,
+                  minimumSize: Size(double.infinity, 60),
+                ),
+              ),
+            ),
           ),
-          SizedBox(height:30),
+          SizedBox(height: 30),
           Row(
             children: [
               Expanded(child: Divider()),
               Text("Or register with"),
               Expanded(child: Divider()),
-            ]
-          ),
-          Row(
-            children: [
-
             ],
+          ),
+          SizedBox(height: 20,),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {},
+                    label: FaIcon(FontAwesomeIcons.google),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color.fromRGBO(212, 175, 55, 1),
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {},
+                    label: FaIcon(FontAwesomeIcons.facebook),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color.fromRGBO(212, 175, 55, 1),
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20,),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Already have an account?"),
+              GestureDetector(child: Text(" Sign in",style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1)),)),
+            ]
+
           ),
         ],
       ),
