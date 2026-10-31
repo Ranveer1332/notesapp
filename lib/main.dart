@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:notesapp/homepage.dart';
+import 'package:notesapp/loginpage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Clarity',
+      title: 'Clarity Hub',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         inputDecorationTheme: InputDecorationTheme(
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
         )
 
       ),
-      home: const Homepage(),
+      home: const Loginpage(),
     );
   }
 }
