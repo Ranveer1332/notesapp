@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:notesapp/homepage.dart';
 import 'package:notesapp/loginpage.dart';
+import 'package:notesapp/newnotepage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
         )
 
       ),
-      home: const Homepage(),
+      home: const Newnotepage(),
     );
   }
 }
