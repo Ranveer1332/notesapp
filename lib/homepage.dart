@@ -40,7 +40,8 @@ class _HomepageState extends State<Homepage> {
           child: Text(
             "CLARITY HUB",
             style: GoogleFonts.lato(
-              fontSize: 30,
+              color: Color.fromRGBO(212, 175, 55, 1),
+              fontSize: 35,
               fontWeight: FontWeight(1000),
             ),
           ),
@@ -54,6 +55,14 @@ class _HomepageState extends State<Homepage> {
               decoration: InputDecoration(
                 labelText: "Search Notes",
                 prefixIcon: Icon(Icons.search_sharp),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(1)),
+                  borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
@@ -142,10 +151,13 @@ class _HomepageState extends State<Homepage> {
         ),
       ),
       floatingActionButton: FloatingActionButton.large(
-          backgroundColor: Color.fromRGBO(212, 175, 55, 1),
-          onPressed: () {
-      },
-      child: Icon(Icons.add,size: 40,color: Color.fromRGBO(255,255,255,1),),
+        backgroundColor: Color.fromRGBO(212, 175, 55, 1),
+        onPressed: () {},
+        child: Icon(
+          Icons.add,
+          size: 40,
+          color: Color.fromRGBO(255, 255, 255, 1),
+        ),
       ),
     );
   }

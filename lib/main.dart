@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
         )
 
       ),
-      home: const Loginpage(),
+      home: const Homepage(),
     );
   }
 }

@@ -18,11 +18,11 @@ class _LoginpageState extends State<Loginpage> {
           SizedBox(height: 150),
           Center(
             child: Text(
-              "Register",
+              "WELCOME",
               style: GoogleFonts.lato(
-                fontSize: 40,
+                fontSize: 35,
                 color: Color.fromRGBO(212, 175, 55, 1),
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight(1000),
               ),
             ),
           ),
@@ -126,6 +126,9 @@ class _LoginpageState extends State<Loginpage> {
                   backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                   foregroundColor: Colors.white,
                   minimumSize: Size(double.infinity, 60),
+                  shadowColor: Color.fromRGBO(1, 1, 1, 1),
+                  side: BorderSide(color: Color.fromRGBO(1,1,1,0),width: 2),
+                  elevation: 5
                 ),
               ),
             ),
@@ -150,6 +153,9 @@ class _LoginpageState extends State<Loginpage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                       foregroundColor: Colors.white,
+                      shadowColor: Color.fromRGBO(1, 1, 1, 1),
+                      side: BorderSide(color: Color.fromRGBO(1,1,1,0),width: 2),
+                      elevation: 5
                     ),
                   ),
                 ),
@@ -161,6 +167,9 @@ class _LoginpageState extends State<Loginpage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                       foregroundColor: Colors.white,
+                      shadowColor: Color.fromRGBO(1, 1, 1, 1),
+                      side: BorderSide(color: Color.fromRGBO(1, 1, 1, 0),width: 2),
+                      elevation: 5,
                     ),
                   ),
                 ),
@@ -172,7 +181,7 @@ class _LoginpageState extends State<Loginpage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text("Already have an account?"),
-              GestureDetector(child: Text(" Sign in",style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1)),)),
+              TextButton(onPressed: (){}, child: Text("Sign in",style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1))))
             ]
 
           ),
