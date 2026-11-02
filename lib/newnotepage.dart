@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Newnotepage extends StatefulWidget {
@@ -67,28 +68,53 @@ class _NewnotepageState extends State<Newnotepage> {
       ),
       body: Column(
         children: [
-          SizedBox(height: 15,),
-          TextField(decoration: InputDecoration(
-            fillColor: Colors.white,
+          SizedBox(height: 15),
+          TextField(
+            decoration: InputDecoration(
+              fillColor: Colors.white70,
               filled: true,
               border: OutlineInputBorder(borderSide: BorderSide.none),
-              hintText: "Title Here",hintStyle: TextStyle(fontSize: 25)
-          )
+              hintText: "Title Here",
+              hintStyle: TextStyle(fontSize: 25),
+            ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
+          Container(
+            decoration: BoxDecoration(color: Colors.white70),
             child: Row(
               children: [
-                Text("Tags",style: TextStyle(fontSize: 18),),
-                IconButton(onPressed: (){}, icon: Icon(Icons.add_circle_outlined),iconSize: 30,),
-                SizedBox(width: 120,),
+                SizedBox(width: 10),
+                Text("Tags", style: TextStyle(fontSize: 18)),
+                IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.add_circle_outlined),
+                  iconSize: 30,
+                ),
+                SizedBox(width: 120),
                 Text("No Tags added"),
               ],
             ),
-          )
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(3, 0, 3, 0),
+            child: Divider(color: Colors.black),
+          ),
+          Expanded(
+            flex: 1,
+            child: TextField(
+              expands: true,
+              maxLines: null,
+              minLines: null,
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.all(15),
+                fillColor: Colors.white70,
+                filled: true,
+                hintText: "Note",
+                hintStyle: TextStyle(fontSize: 20),
+              ),
+            ),
+          ),
         ],
       ),
-
     );
   }
 }
