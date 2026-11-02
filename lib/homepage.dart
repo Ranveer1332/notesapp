@@ -157,8 +157,8 @@ class _HomepageState extends State<Homepage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image.asset('assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png'),
-                  Text("You have no Note Yet",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 20),),
-                  Text("Start Creating by Pressing + Button",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 20),)
+                  Text("You have no Note Yet",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 17),),
+                  Text("Start Creating by Pressing + Button",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 17),)
                 ],
               ),
             )
