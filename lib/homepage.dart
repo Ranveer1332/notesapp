@@ -11,6 +11,7 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   final List<String> dropOptions = ['Date Modified', 'Date Created'];
   late String dropdownValue = dropOptions.first;
+  List<String> notes = [];
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +49,10 @@ class _HomepageState extends State<Homepage> {
           ),
         ),
       ),
-      body: Padding(
+
+      body:Padding(
         padding: const EdgeInsets.all(10.0),
-        child: Column(
+        child: notes.isNotEmpty?Column(
           children: [
             TextField(
               decoration: InputDecoration(
@@ -149,7 +151,17 @@ class _HomepageState extends State<Homepage> {
               ),
             ),
           ],
-        ),
+        ):
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset('assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png'),
+                  Text("You have no Note Yet",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 20),),
+                  Text("Start Creating by Pressing + Button",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 20),)
+                ],
+              ),
+            )
       ),
       floatingActionButton: FloatingActionButton.large(
         backgroundColor: Color.fromRGBO(212, 175, 55, 1),
