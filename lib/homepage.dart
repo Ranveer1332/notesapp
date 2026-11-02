@@ -16,6 +16,7 @@ class _HomepageState extends State<Homepage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         actions: [
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 0, 12, 0),
