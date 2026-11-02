@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       title: 'Clarity Hub',
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.orange),
         inputDecorationTheme: InputDecorationTheme(
           hintStyle: TextStyle(fontSize: 40),
         )

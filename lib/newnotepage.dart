@@ -67,6 +67,7 @@ class _NewnotepageState extends State<Newnotepage> {
       ),
       body: Column(
         children: [
+          SizedBox(height: 15,),
           TextField(decoration: InputDecoration(
             fillColor: Colors.white,
               filled: true,
