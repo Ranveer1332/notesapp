@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:notesapp/homepage.dart';
 
 class Newnotepage extends StatefulWidget {
   const Newnotepage({super.key});
@@ -10,26 +11,39 @@ class Newnotepage extends StatefulWidget {
 }
 
 class _NewnotepageState extends State<Newnotepage> {
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _contentController = TextEditingController();
+
+  @override
+  void dispose() {
+    _titleController;
+    _contentController;
+    // TODO: implement dispose
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.black),
+              color: Color.fromRGBO(212, 175, 55, 1),
+            ),
+            child: IconButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              icon: Icon(Icons.arrow_back_ios_new),
+            ),
+          ),
+        ),
         centerTitle: false,
         title: Row(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(2.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black),
-                  color: Color.fromRGBO(212, 175, 55, 1),
-                ),
-                child: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.arrow_back_ios_new),
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
@@ -61,7 +75,10 @@ class _NewnotepageState extends State<Newnotepage> {
                 border: Border.all(color: Colors.black),
                 color: Color.fromRGBO(212, 175, 55, 1),
               ),
-              child: IconButton(onPressed: () {}, icon: Icon(Icons.check)),
+              child: IconButton(onPressed: () {
+                print(_contentController.text);
+                print(_titleController.text);
+              }, icon: Icon(Icons.check)),
             ),
           ),
         ],
@@ -70,6 +87,7 @@ class _NewnotepageState extends State<Newnotepage> {
         children: [
           SizedBox(height: 15),
           TextField(
+            controller: _titleController,
             decoration: InputDecoration(
               fillColor: Colors.white70,
               filled: true,
@@ -101,6 +119,7 @@ class _NewnotepageState extends State<Newnotepage> {
           Expanded(
             flex: 1,
             child: TextField(
+              controller: _contentController,
               expands: true,
               maxLines: null,
               minLines: null,

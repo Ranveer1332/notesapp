@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:notesapp/newnotepage.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -50,122 +51,131 @@ class _HomepageState extends State<Homepage> {
         ),
       ),
 
-      body:Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: notes.isNotEmpty?Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                labelText: "Search Notes",
-                prefixIcon: Icon(Icons.search_sharp),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(1)),
-                  borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
-                  borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
+      body: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: notes.isNotEmpty ? Column(
+            children: [
+              TextField(
+                decoration: InputDecoration(
+                  labelText: "Search Notes",
+                  prefixIcon: Icon(Icons.search_sharp),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                    borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
                 ),
               ),
-            ),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.arrow_downward),
-                    ),
-                    DropdownButton(
-                      value: dropdownValue,
-                      items: dropOptions.map((e) {
-                        return DropdownMenuItem(value: e, child: Text(e));
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        if (newValue != null) {
-                          setState(() {
-                            dropdownValue = newValue;
-                          });
-                        }
-                      },
-                    ),
-                  ],
-                ),
-                IconButton(onPressed: () {}, icon: Icon(Icons.sort_sharp)),
-              ],
-            ),
-            SizedBox(height: 12),
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 4,
-                  mainAxisSpacing: 4,
-                ),
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: Color.fromRGBO(212, 175, 55, 1),
-                        width: 3,
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          'This is Title of the Note',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        Row(children: [Text("content")]),
-                        Text("Some other text"),
-                        Spacer(),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Text("30 Oct,2026"),
-                            ),
-                            IconButton(
-                              onPressed: () {},
-                              icon: Icon(Icons.delete),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ):
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Image.asset('assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png'),
-                  Text("You have no Note Yet",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 17),),
-                  Text("Start Creating by Pressing + Button",style: TextStyle(fontWeight: FontWeight(1000),fontSize: 17),)
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.arrow_downward),
+                      ),
+                      DropdownButton(
+                        value: dropdownValue,
+                        items: dropOptions.map((e) {
+                          return DropdownMenuItem(value: e, child: Text(e));
+                        }).toList(),
+                        onChanged: (String? newValue) {
+                          if (newValue != null) {
+                            setState(() {
+                              dropdownValue = newValue;
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                  IconButton(onPressed: () {}, icon: Icon(Icons.sort_sharp)),
                 ],
               ),
-            )
+              SizedBox(height: 12),
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 4,
+                    mainAxisSpacing: 4,
+                  ),
+                  itemCount: 10,
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Color.fromRGBO(212, 175, 55, 1),
+                          width: 3,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            'This is Title of the Note',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Row(children: [Text("content")]),
+                          Text("Some other text"),
+                          Spacer(),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text("30 Oct,2026"),
+                              ),
+                              IconButton(
+                                onPressed: () {},
+                                icon: Icon(Icons.delete),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ) :
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                    'assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png'),
+                Text("You have no Note Yet", style: TextStyle(
+                    fontWeight: FontWeight(1000), fontSize: 17),),
+                Text("Start Creating by Pressing + Button",
+                  style: TextStyle(fontWeight: FontWeight(1000), fontSize: 17),)
+              ],
+            ),
+          )
       ),
       floatingActionButton: FloatingActionButton.large(
         backgroundColor: Color.fromRGBO(212, 175, 55, 1),
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Newnotepage()
+          ),
+          );
+        },
         child: Icon(
           Icons.add,
           size: 40,
