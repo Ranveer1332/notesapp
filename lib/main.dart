@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:notesapp/homepage.dart';
 import 'package:notesapp/loginpage.dart';
 import 'package:notesapp/newnotepage.dart';
+import 'note.dart';
 
 void main() {
-  runApp(const MyApp());
+  var note1 =Note(title: "Flutter",id: 1,content: "Notes App",createdDate: DateTime(2026));
+  print(note1.title);
+  runApp(const MyApp(
+  ));
 }
 
 class MyApp extends StatelessWidget {
