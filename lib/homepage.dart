@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notesapp/newnotepage.dart';
 
+import 'note.dart';
+
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
 
@@ -12,7 +14,7 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   final List<String> dropOptions = ['Date Modified', 'Date Created'];
   late String dropdownValue = dropOptions.first;
-  List<String> notes = [];
+  List <Note> notes = [];
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +110,7 @@ class _HomepageState extends State<Homepage> {
                     crossAxisSpacing: 4,
                     mainAxisSpacing: 4,
                   ),
-                  itemCount: 10,
+                  itemCount: notes.length,
                   itemBuilder: (context, index) {
                     return Container(
                       margin: EdgeInsets.all(3),
@@ -122,22 +124,23 @@ class _HomepageState extends State<Homepage> {
                       child: Column(
                         children: [
                           Text(
-                            'This is Title of the Note',
+                            notes[index].title,
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
-                          Row(children: [Text("content")]),
-                          Text("Some other text"),
+                          Row(children: [Text(notes[index].content)]),
                           Spacer(),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text("30 Oct,2026"),
+                                child: Text(
+                                  notes[index].createdDate.toString().split(' ')[0],
+                                ),
                               ),
                               IconButton(
                                 onPressed: () {},
@@ -169,12 +172,17 @@ class _HomepageState extends State<Homepage> {
       ),
       floatingActionButton: FloatingActionButton.large(
         backgroundColor: Color.fromRGBO(212, 175, 55, 1),
-        onPressed: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => Newnotepage()
-          ),
+        onPressed: ()  async {
+          final Note? newNote = await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => Newnotepage()
+            ),
           );
+          if(newNote != null){
+            setState(() {
+              notes.add(newNote);
+            });
+          }
         },
         child: Icon(
           Icons.add,

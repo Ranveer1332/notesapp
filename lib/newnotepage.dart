@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notesapp/homepage.dart';
 
+import 'note.dart';
+
 class Newnotepage extends StatefulWidget {
   const Newnotepage({super.key});
 
@@ -76,8 +78,13 @@ class _NewnotepageState extends State<Newnotepage> {
                 color: Color.fromRGBO(212, 175, 55, 1),
               ),
               child: IconButton(onPressed: () {
-                print(_contentController.text);
-                print(_titleController.text);
+                final newNote = Note(
+                  id: DateTime.now().microsecondsSinceEpoch,
+                  title: _titleController.text,
+                  content: _contentController.text,
+                  createdDate: DateTime.now(),
+                );
+                Navigator.pop(context,newNote);
               }, icon: Icon(Icons.check)),
             ),
           ),

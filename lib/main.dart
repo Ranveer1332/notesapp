@@ -5,10 +5,7 @@ import 'package:notesapp/newnotepage.dart';
 import 'note.dart';
 
 void main() {
-  var note1 =Note(title: "Flutter",id: 1,content: "Notes App",createdDate: DateTime(2026));
-  print(note1.title);
-  runApp(const MyApp(
-  ));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
