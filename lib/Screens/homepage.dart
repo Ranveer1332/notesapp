@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:notesapp/newnotepage.dart';
+import 'package:notesapp/Screens/newnotepage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 
-import 'note.dart';
+import '../Models/note.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});

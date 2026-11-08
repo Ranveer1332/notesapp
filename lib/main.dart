@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:notesapp/homepage.dart';
-import 'package:notesapp/loginpage.dart';
-import 'package:notesapp/newnotepage.dart';
-import 'note.dart';
+import 'package:notesapp/Screens/homepage.dart';
+import 'package:notesapp/Screens/loginpage.dart';
+import 'package:notesapp/Screens/newnotepage.dart';
+import 'Models/note.dart';
 
 void main() {
   runApp(const MyApp());

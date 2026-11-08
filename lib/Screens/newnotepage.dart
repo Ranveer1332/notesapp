@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:notesapp/homepage.dart';
+import 'package:notesapp/Screens/homepage.dart';
 
-import 'note.dart';
+import '../Models/note.dart';
 
 class Newnotepage extends StatefulWidget {
   const Newnotepage({super.key});
