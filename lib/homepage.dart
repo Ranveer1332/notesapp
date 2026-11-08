@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notesapp/newnotepage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 
 import 'note.dart';
 
@@ -15,6 +17,16 @@ class _HomepageState extends State<Homepage> {
   final List<String> dropOptions = ['Date Modified', 'Date Created'];
   late String dropdownValue = dropOptions.first;
   List <Note> notes = [];
+
+  Future<void>saveNote() async{
+    final prefs = await SharedPreferences.getInstance();
+
+
+    for(int i =0 ; i < notes.length;i++){
+        notes[i].toJson();
+
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
