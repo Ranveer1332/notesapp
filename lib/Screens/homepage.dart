@@ -21,7 +21,6 @@ class _HomepageState extends State<Homepage> {
   Future<void>saveNote() async{
     final prefs = await SharedPreferences.getInstance();
 
-
     for(int i =0 ; i < notes.length;i++){
         notes[i].toJson();
 
