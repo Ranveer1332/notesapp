@@ -18,8 +18,8 @@ class _NewnotepageState extends State<Newnotepage> {
 
   @override
   void dispose() {
-    _titleController;
-    _contentController;
+    _titleController.dispose();
+    _contentController.dispose();
     // TODO: implement dispose
     super.dispose();
   }

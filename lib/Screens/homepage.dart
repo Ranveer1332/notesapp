@@ -19,12 +19,16 @@ class _HomepageState extends State<Homepage> {
   List <Note> notes = [];
 
   Future<void>saveNote() async{
-    final prefs = await SharedPreferences.getInstance();
+    final pref = await SharedPreferences.getInstance();
 
-    for(int i =0 ; i < notes.length;i++){
-        notes[i].toJson();
-
+    List<Map<String,dynamic>> tempBox = [];
+    for(int i =0 ; i< notes.length;i++){
+      tempBox.add(notes[i].toJson());
     }
+    final jsonData = jsonEncode(tempBox);
+    
+    await pref.setString('notes', jsonData);
+
   }
 
   @override
