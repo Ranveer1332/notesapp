@@ -28,7 +28,25 @@ class _HomepageState extends State<Homepage> {
     final jsonData = jsonEncode(tempBox);
     
     await pref.setString('notes', jsonData);
+  }
 
+  Future<void>loadNotes() async{
+
+    final pref = await SharedPreferences.getInstance();
+    List <Note> loadedNotes = [];
+
+    final data = pref.getString('notes');
+
+    if(data != null){
+      final decodedData = jsonDecode(data);
+
+      for(int i =0 ; i< decodedData.length;i++){
+        loadedNotes.add(Note.fromJson(decodedData[i]));
+      }
+    }
+    else{
+      return;
+    }
   }
 
   @override
