@@ -43,10 +43,20 @@ class _HomepageState extends State<Homepage> {
       for(int i =0 ; i< decodedData.length;i++){
         loadedNotes.add(Note.fromJson(decodedData[i]));
       }
+      setState(() {
+        notes = loadedNotes;
+      });
     }
     else{
       return;
     }
+
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadNotes();
   }
 
   @override
@@ -214,6 +224,7 @@ class _HomepageState extends State<Homepage> {
           if(newNote != null){
             setState(() {
               notes.add(newNote);
+              saveNote();
             });
           }
         },
