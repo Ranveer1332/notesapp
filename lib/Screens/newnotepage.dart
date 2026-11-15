@@ -8,6 +8,7 @@ import '../Models/note.dart';
 class Newnotepage extends StatefulWidget {
   final Note? note;
   Newnotepage({
+
      this.note,
 
   });
@@ -17,8 +18,21 @@ class Newnotepage extends StatefulWidget {
 }
 
 class _NewnotepageState extends State<Newnotepage> {
-  final TextEditingController _titleController = TextEditingController();
-  final TextEditingController _contentController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _titleController = TextEditingController(
+    text:widget.note?.title??'',
+    );
+
+    _contentController = TextEditingController(
+      text: widget.note?.content??'',
+    );
+  }
+
+  late final TextEditingController _titleController;
+  late final TextEditingController _contentController ;
 
   @override
   void dispose() {
