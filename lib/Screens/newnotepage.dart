@@ -6,7 +6,11 @@ import 'package:notesapp/Screens/homepage.dart';
 import '../Models/note.dart';
 
 class Newnotepage extends StatefulWidget {
-  const Newnotepage({super.key});
+  final Note? note;
+  Newnotepage({
+     this.note,
+
+  });
 
   @override
   State<Newnotepage> createState() => _NewnotepageState();
