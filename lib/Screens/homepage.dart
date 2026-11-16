@@ -155,43 +155,54 @@ class _HomepageState extends State<Homepage> {
                   ),
                   itemCount: notes.length,
                   itemBuilder: (context, index) {
-                    return Container(
-                      margin: EdgeInsets.all(3),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: Color.fromRGBO(212, 175, 55, 1),
-                          width: 3,
+                    return GestureDetector(
+                      onTap: () async{
+                        final updatedNote = await Navigator.push(context, MaterialPageRoute(builder: (context) => Newnotepage(note: notes[index],),));
+                        if(updatedNote != null) {
+                          setState(() {
+                            notes[index] = updatedNote;
+                          });
+                          await saveNote();
+                        }
+                      },
+                      child: Container(
+                        margin: EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: Color.fromRGBO(212, 175, 55, 1),
+                            width: 3,
+                          ),
                         ),
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            notes[index].title,
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
+                        child: Column(
+                          children: [
+                            Text(
+                              notes[index].title,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          Row(children: [Text(notes[index].content)]),
-                          Spacer(),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  notes[index].createdDate.toString().split(' ')[0],
+                            Row(children: [Text(notes[index].content)]),
+                            Spacer(),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text(
+                                    notes[index].createdDate.toString().split(' ')[0],
+                                  ),
                                 ),
-                              ),
-                              IconButton(
-                                onPressed: () {},
-                                icon: Icon(Icons.delete),
-                              ),
-                            ],
-                          ),
-                        ],
+                                IconButton(
+                                  onPressed: () {},
+                                  icon: Icon(Icons.delete),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   },

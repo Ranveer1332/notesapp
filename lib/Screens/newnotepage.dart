@@ -8,9 +8,7 @@ import '../Models/note.dart';
 class Newnotepage extends StatefulWidget {
   final Note? note;
   Newnotepage({
-
      this.note,
-
   });
 
   @override
@@ -97,10 +95,10 @@ class _NewnotepageState extends State<Newnotepage> {
               ),
               child: IconButton(onPressed: () {
                 final newNote = Note(
-                  id: DateTime.now().microsecondsSinceEpoch,
+                  id: widget.note?.id??DateTime.now().microsecondsSinceEpoch,
                   title: _titleController.text,
                   content: _contentController.text,
-                  createdDate: DateTime.now(),
+                  createdDate: widget.note?.createdDate??DateTime.now(),
                 );
                 Navigator.pop(context,newNote);
               }, icon: Icon(Icons.check)),
