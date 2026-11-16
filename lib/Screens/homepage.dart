@@ -196,7 +196,12 @@ class _HomepageState extends State<Homepage> {
                                   ),
                                 ),
                                 IconButton(
-                                  onPressed: () {},
+                                  onPressed: () async{
+                                    setState(() {
+                                      notes.removeAt(index);
+                                    });
+                                    await saveNote();
+                                  },
                                   icon: Icon(Icons.delete),
                                 ),
                               ],
