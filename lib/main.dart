@@ -3,9 +3,17 @@ import 'package:notesapp/Screens/homepage.dart';
 import 'package:notesapp/Screens/loginpage.dart';
 import 'package:notesapp/Screens/newnotepage.dart';
 import 'Models/note.dart';
+import 'firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async{
+  await WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform
+  );
+
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
