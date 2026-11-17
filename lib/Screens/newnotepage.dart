@@ -68,7 +68,7 @@ class _NewnotepageState extends State<Newnotepage> {
                 "NEW NOTE",
                 style: GoogleFonts.lato(
                   color: Color.fromRGBO(212, 175, 55, 1),
-                  fontSize: 35,
+                  fontSize: 30,
                   fontWeight: FontWeight(1000),
                 ),
               ),
