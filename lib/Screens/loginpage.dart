@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -10,6 +12,31 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
+  Future<void> signUp() async {
+    await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      email: emailController.text,
+      password: passwordController.text,
+    );
+  }
+
+  late final TextEditingController emailController;
+
+  late final TextEditingController passwordController;
+
+  @override
+  void initState() {
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,6 +90,7 @@ class _LoginpageState extends State<Loginpage> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
+              controller: emailController,
               decoration: InputDecoration(
                 fillColor: Colors.white,
                 filled: true,
@@ -89,6 +117,7 @@ class _LoginpageState extends State<Loginpage> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
+              controller: passwordController,
               decoration: InputDecoration(
                 fillColor: Colors.white,
                 filled: true,
@@ -127,8 +156,8 @@ class _LoginpageState extends State<Loginpage> {
                   foregroundColor: Colors.white,
                   minimumSize: Size(double.infinity, 60),
                   shadowColor: Color.fromRGBO(1, 1, 1, 1),
-                  side: BorderSide(color: Color.fromRGBO(1,1,1,0),width: 2),
-                  elevation: 5
+                  side: BorderSide(color: Color.fromRGBO(1, 1, 1, 0), width: 2),
+                  elevation: 5,
                 ),
               ),
             ),
@@ -141,7 +170,7 @@ class _LoginpageState extends State<Loginpage> {
               Expanded(child: Divider()),
             ],
           ),
-          SizedBox(height: 20,),
+          SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
@@ -154,8 +183,11 @@ class _LoginpageState extends State<Loginpage> {
                       backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                       foregroundColor: Colors.white,
                       shadowColor: Color.fromRGBO(1, 1, 1, 1),
-                      side: BorderSide(color: Color.fromRGBO(1,1,1,0),width: 2),
-                      elevation: 5
+                      side: BorderSide(
+                        color: Color.fromRGBO(1, 1, 1, 0),
+                        width: 2,
+                      ),
+                      elevation: 5,
                     ),
                   ),
                 ),
@@ -168,7 +200,10 @@ class _LoginpageState extends State<Loginpage> {
                       backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                       foregroundColor: Colors.white,
                       shadowColor: Color.fromRGBO(1, 1, 1, 1),
-                      side: BorderSide(color: Color.fromRGBO(1, 1, 1, 0),width: 2),
+                      side: BorderSide(
+                        color: Color.fromRGBO(1, 1, 1, 0),
+                        width: 2,
+                      ),
                       elevation: 5,
                     ),
                   ),
@@ -176,14 +211,19 @@ class _LoginpageState extends State<Loginpage> {
               ],
             ),
           ),
-          SizedBox(height: 20,),
+          SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text("Already have an account?"),
-              TextButton(onPressed: (){}, child: Text("Sign in",style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1))))
-            ]
-
+              TextButton(
+                onPressed: () {},
+                child: Text(
+                  "Sign in",
+                  style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1)),
+                ),
+              ),
+            ],
           ),
         ],
       ),
