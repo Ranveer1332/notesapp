@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notesapp/Screens/newnotepage.dart';
@@ -73,7 +74,34 @@ class _HomepageState extends State<Homepage> {
                 borderRadius: BorderRadius.all(Radius.circular(7)),
               ),
               child: IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  final user = FirebaseAuth.instance.currentUser;
+                  final displayName = user?.displayName;
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text(
+                        (displayName != null && displayName.isNotEmpty)
+                            ? displayName
+                            : 'Account',
+                      ),
+                      content: Text(user?.email ?? 'Not signed in'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Close'),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            Navigator.pop(context);
+                            await FirebaseAuth.instance.signOut();
+                          },
+                          child: const Text('Sign out'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
                 icon: Icon(
                   Icons.person,
                   color: Color.fromRGBO(212, 175, 55, 1),
