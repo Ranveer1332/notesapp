@@ -12,7 +12,20 @@
           "package_name": "com.example.notesapp"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "113127265849-ii2j3p6tnn9nif2do7a363417b7nfij7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.notesapp",
+            "certificate_hash": "0f1305acdc91173905902777c2febd50b789b9a3"
+          }
+        },
+        {
+          "client_id": "113127265849-tmna6gbpfsinqgc4vsps4mcccmrgdksc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCgKffcCOrllOPtu9OB7vBQ9pYDhGIEt_c"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "113127265849-tmna6gbpfsinqgc4vsps4mcccmrgdksc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "113127265849-ane9hhn7bch480k78tgl1m1da7jkoivs.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.notesapp"
+              }
+            }
+          ]
         }
       }
     }

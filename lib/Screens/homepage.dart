@@ -3,9 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notesapp/Screens/newnotepage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'dart:convert';
 
 import '../Models/note.dart';
+
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -17,41 +21,38 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   final List<String> dropOptions = ['Date Modified', 'Date Created'];
   late String dropdownValue = dropOptions.first;
-  List <Note> notes = [];
+  List<Note> notes = [];
 
-  Future<void>saveNote() async{
+  Future<void> saveNote() async {
     final pref = await SharedPreferences.getInstance();
 
-    List<Map<String,dynamic>> tempBox = [];
-    for(int i =0 ; i< notes.length;i++){
+    List<Map<String, dynamic>> tempBox = [];
+    for (int i = 0; i < notes.length; i++) {
       tempBox.add(notes[i].toJson());
     }
     final jsonData = jsonEncode(tempBox);
-    
+
     await pref.setString('notes', jsonData);
   }
 
-  Future<void>loadNotes() async{
-
+  Future<void> loadNotes() async {
     final pref = await SharedPreferences.getInstance();
-    List <Note> loadedNotes = [];
+    List<Note> loadedNotes = [];
 
     final data = pref.getString('notes');
 
-    if(data != null){
+    if (data != null) {
       final decodedData = jsonDecode(data);
 
-      for(int i =0 ; i< decodedData.length;i++){
+      for (int i = 0; i < decodedData.length; i++) {
         loadedNotes.add(Note.fromJson(decodedData[i]));
       }
       setState(() {
         notes = loadedNotes;
       });
-    }
-    else{
+    } else {
       return;
     }
-
   }
 
   @override
@@ -94,6 +95,9 @@ class _HomepageState extends State<Homepage> {
                         TextButton(
                           onPressed: () async {
                             Navigator.pop(context);
+                            if (!kIsWeb) {
+                              await GoogleSignIn.instance.signOut();
+                            }
                             await FirebaseAuth.instance.signOut();
                           },
                           child: const Text('Sign out'),
@@ -125,147 +129,174 @@ class _HomepageState extends State<Homepage> {
       ),
 
       body: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: notes.isNotEmpty ? Column(
-            children: [
-              TextField(
-                decoration: InputDecoration(
-                  labelText: "Search Notes",
-                  prefixIcon: Icon(Icons.search_sharp),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(1)),
-                    borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                    borderSide: BorderSide(color: Color.fromRGBO(1, 1, 1, 1)),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                ),
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        padding: const EdgeInsets.all(10.0),
+        child: notes.isNotEmpty
+            ? Column(
                 children: [
+                  TextField(
+                    decoration: InputDecoration(
+                      labelText: "Search Notes",
+                      prefixIcon: Icon(Icons.search_sharp),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(1)),
+                        borderSide: BorderSide(
+                          color: Color.fromRGBO(1, 1, 1, 1),
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        borderSide: BorderSide(
+                          color: Color.fromRGBO(1, 1, 1, 1),
+                        ),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                    ),
+                  ),
+
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: () {},
+                            icon: Icon(Icons.arrow_downward),
+                          ),
+                          DropdownButton(
+                            value: dropdownValue,
+                            items: dropOptions.map((e) {
+                              return DropdownMenuItem(value: e, child: Text(e));
+                            }).toList(),
+                            onChanged: (String? newValue) {
+                              if (newValue != null) {
+                                setState(() {
+                                  dropdownValue = newValue;
+                                });
+                              }
+                            },
+                          ),
+                        ],
+                      ),
                       IconButton(
                         onPressed: () {},
-                        icon: Icon(Icons.arrow_downward),
-                      ),
-                      DropdownButton(
-                        value: dropdownValue,
-                        items: dropOptions.map((e) {
-                          return DropdownMenuItem(value: e, child: Text(e));
-                        }).toList(),
-                        onChanged: (String? newValue) {
-                          if (newValue != null) {
-                            setState(() {
-                              dropdownValue = newValue;
-                            });
-                          }
-                        },
+                        icon: Icon(Icons.sort_sharp),
                       ),
                     ],
                   ),
-                  IconButton(onPressed: () {}, icon: Icon(Icons.sort_sharp)),
-                ],
-              ),
-              SizedBox(height: 12),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 4,
-                    mainAxisSpacing: 4,
-                  ),
-                  itemCount: notes.length,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () async{
-                        final updatedNote = await Navigator.push(context, MaterialPageRoute(builder: (context) => Newnotepage(note: notes[index],),));
-                        if(updatedNote != null) {
-                          setState(() {
-                            notes[index] = updatedNote;
-                          });
-                          await saveNote();
-                        }
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(3),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: Color.fromRGBO(212, 175, 55, 1),
-                            width: 3,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              notes[index].title,
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
+                  SizedBox(height: 12),
+                  Expanded(
+                    child: GridView.builder(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 4,
+                        mainAxisSpacing: 4,
+                      ),
+                      itemCount: notes.length,
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () async {
+                            final updatedNote = await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    Newnotepage(note: notes[index]),
                               ),
-                              overflow: TextOverflow.ellipsis,
+                            );
+                            if (updatedNote != null) {
+                              setState(() {
+                                notes[index] = updatedNote;
+                              });
+                              await saveNote();
+                            }
+                          },
+                          child: Container(
+                            margin: EdgeInsets.all(3),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Color.fromRGBO(212, 175, 55, 1),
+                                width: 3,
+                              ),
                             ),
-                            Row(children: [Text(notes[index].content)]),
-                            Spacer(),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            child: Column(
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text(
-                                    notes[index].createdDate.toString().split(' ')[0],
+                                Text(
+                                  notes[index].title,
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
                                   ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                IconButton(
-                                  onPressed: () async{
-                                    setState(() {
-                                      notes.removeAt(index);
-                                    });
-                                    await saveNote();
-                                  },
-                                  icon: Icon(Icons.delete),
+                                Row(children: [Text(notes[index].content)]),
+                                Spacer(),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(
+                                        notes[index].createdDate
+                                            .toString()
+                                            .split(' ')[0],
+                                      ),
+                                    ),
+                                    IconButton(
+                                      onPressed: () async {
+                                        setState(() {
+                                          notes.removeAt(index);
+                                        });
+                                        await saveNote();
+                                      },
+                                      icon: Icon(Icons.delete),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
-                          ],
-                        ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              )
+            : Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png',
+                    ),
+                    Text(
+                      "You have no Note Yet",
+                      style: TextStyle(
+                        fontWeight: FontWeight(1000),
+                        fontSize: 17,
                       ),
-                    );
-                  },
+                    ),
+                    Text(
+                      "Start Creating by Pressing + Button",
+                      style: TextStyle(
+                        fontWeight: FontWeight(1000),
+                        fontSize: 17,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ) :
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                    'assets/pngtree-yellow-magnifying-glass-chalk-line-art-png-image_10123161.png'),
-                Text("You have no Note Yet", style: TextStyle(
-                    fontWeight: FontWeight(1000), fontSize: 17),),
-                Text("Start Creating by Pressing + Button",
-                  style: TextStyle(fontWeight: FontWeight(1000), fontSize: 17),)
-              ],
-            ),
-          )
       ),
       floatingActionButton: FloatingActionButton.large(
         backgroundColor: Color.fromRGBO(212, 175, 55, 1),
-        onPressed: ()  async {
+        onPressed: () async {
           final Note? newNote = await Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => Newnotepage()
-            ),
+            MaterialPageRoute(builder: (context) => Newnotepage()),
           );
-          if(newNote != null){
+          if (newNote != null) {
             setState(() {
               notes.add(newNote);
               saveNote();

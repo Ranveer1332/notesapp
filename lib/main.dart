@@ -3,14 +3,19 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:notesapp/Screens/homepage.dart';
 import 'package:notesapp/Screens/loginpage.dart';
+
 import 'firebase_options.dart';
 
-void main() async{
-   WidgetsFlutterBinding.ensureInitialized();
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform
-  );
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (!kIsWeb) {
+    await GoogleSignIn.instance.initialize();
+  }
 
   runApp(MyApp());
 }
@@ -28,8 +33,7 @@ class MyApp extends StatelessWidget {
         colorScheme: .fromSeed(seedColor: Colors.orange),
         inputDecorationTheme: InputDecorationTheme(
           hintStyle: TextStyle(fontSize: 40),
-        )
-
+        ),
       ),
       home: StreamBuilder<User?>(
         stream: FirebaseAuth.instance.authStateChanges(),
