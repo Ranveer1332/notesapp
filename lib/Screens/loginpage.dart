@@ -11,11 +11,44 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
-  Future<void> signUp() async {
-    await FirebaseAuth.instance.createUserWithEmailAndPassword(
-      email: emailController.text,
-      password: passwordController.text,
-    );
+  Future<void> handleAuth() async {
+    final email = emailController.text.trim();
+    final password = passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter email and password.')),
+      );
+      return;
+    }
+
+    setState(() => isLoading = true);
+
+    try {
+      if (isSignIn) {
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: email,
+          password: password,
+        );
+      } else {
+        final credential =
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: email,
+          password: password,
+        );
+        final username = usernameController.text.trim();
+        if (username.isNotEmpty) {
+          await credential.user?.updateDisplayName(username);
+        }
+      }
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Authentication failed.')),
+      );
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
   }
 
   bool isSignIn = false;
@@ -127,6 +160,7 @@ class _LoginpageState extends State<Loginpage> {
             padding: const EdgeInsets.all(8.0),
             child: TextField(
               controller: passwordController,
+              obscureText: obscurePassword,
               decoration: InputDecoration(
                 fillColor: Colors.white,
                 filled: true,
@@ -148,8 +182,16 @@ class _LoginpageState extends State<Loginpage> {
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
                 suffixIcon: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.remove_red_eye_outlined),
+                  onPressed: () {
+                    setState(() {
+                      obscurePassword = !obscurePassword;
+                    });
+                  },
+                  icon: Icon(
+                    obscurePassword
+                        ? Icons.visibility_off_outlined
+                        : Icons.remove_red_eye_outlined,
+                  ),
                 ),
               ),
             ),
@@ -158,7 +200,7 @@ class _LoginpageState extends State<Loginpage> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: isLoading ? null : handleAuth,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                   foregroundColor: Colors.white,
@@ -167,7 +209,9 @@ class _LoginpageState extends State<Loginpage> {
                   side: BorderSide(color: Color.fromRGBO(1, 1, 1, 0), width: 2),
                   elevation: 5,
                 ),
-                child: Text("Create My Account"),
+                child: isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : Text(isSignIn ? "Sign In" : "Create My Account"),
               ),
             ),
           ),
@@ -175,7 +219,7 @@ class _LoginpageState extends State<Loginpage> {
           Row(
             children: [
               Expanded(child: Divider()),
-              Text("Or register with"),
+              Text(isSignIn ? "Or sign in with" : "Or register with"),
               Expanded(child: Divider()),
             ],
           ),
@@ -224,11 +268,19 @@ class _LoginpageState extends State<Loginpage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Already have an account?"),
+              Text(
+                isSignIn
+                    ? "Don't have an account?"
+                    : "Already have an account?",
+              ),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  setState(() {
+                    isSignIn = !isSignIn;
+                  });
+                },
                 child: Text(
-                  "Sign in",
+                  isSignIn ? "Sign up" : "Sign in",
                   style: TextStyle(color: Color.fromRGBO(212, 175, 55, 1)),
                 ),
               ),
