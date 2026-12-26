@@ -86,7 +86,7 @@ Each note is serialized to JSON and stored as a list under the `'notes'` key in 
 {
   "id": 1735236000000000,
   "title": "Meeting Notes",
-  "content": "Finalize roadmap and assign milestones.",
+  "content": "Finalize sprint goals and assign tasks.",
   "createdDate": "2026-12-26T18:00:00.000"
 }
 ```
@@ -152,27 +152,6 @@ flutter run -d chrome    # Web
 flutter run -d android   # Android
 flutter run -d ios       # iOS (macOS only)
 ```
-
----
-
-## Screenshots
-
-<!-- Add your app screenshots here once uploaded to the repo (e.g., docs/screenshots/). -->
-> Screenshots coming soon. To add them, place images in `docs/screenshots/` and link them here in a table.
-
----
-
-## Roadmap
-
-Several UI elements are already laid out and ready to be wired up next:
-
-- [ ] Cloud note syncing (e.g., Cloud Firestore) scoped per authenticated user
-- [ ] Live search filtering from the **Search Notes** bar
-- [ ] Sorting notes by **Date Modified** / **Date Created** and ascending/descending order
-- [ ] Note **Tags** creation, display, and filtering
-- [ ] **Facebook** sign-in integration
-- [ ] Reading mode view in the note editor
-- [ ] Replace the default counter test in `test/widget_test.dart` with widget and unit tests for `Note`, `Loginpage`, and `Homepage`
 
 ---
 
