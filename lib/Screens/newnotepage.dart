@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:notesapp/Screens/homepage.dart';
 
 import '../Models/note.dart';
 
 class Newnotepage extends StatefulWidget {
   final Note? note;
-  Newnotepage({
-     this.note,
+  const Newnotepage({
+    super.key,
+    this.note,
   });
 
   @override

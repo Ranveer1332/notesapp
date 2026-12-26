@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -150,7 +149,6 @@ class _LoginpageState extends State<Loginpage> {
             child: SizedBox(
               child: ElevatedButton(
                 onPressed: () {},
-                child: Text("Create My Account"),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color.fromRGBO(212, 175, 55, 1),
                   foregroundColor: Colors.white,
@@ -159,6 +157,7 @@ class _LoginpageState extends State<Loginpage> {
                   side: BorderSide(color: Color.fromRGBO(1, 1, 1, 0), width: 2),
                   elevation: 5,
                 ),
+                child: Text("Create My Account"),
               ),
             ),
           ),
