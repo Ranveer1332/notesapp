@@ -18,12 +18,17 @@ class _LoginpageState extends State<Loginpage> {
     );
   }
 
-  late final TextEditingController emailController;
+  bool isSignIn = false;
+  bool obscurePassword = true;
+  bool isLoading = false;
 
+  late final TextEditingController usernameController;
+  late final TextEditingController emailController;
   late final TextEditingController passwordController;
 
   @override
   void initState() {
+    usernameController = TextEditingController();
     emailController = TextEditingController();
     passwordController = TextEditingController();
     super.initState();
@@ -31,6 +36,7 @@ class _LoginpageState extends State<Loginpage> {
 
   @override
   void dispose() {
+    usernameController.dispose();
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -39,7 +45,8 @@ class _LoginpageState extends State<Loginpage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: SingleChildScrollView(
+        child: Column(
         children: [
           SizedBox(height: 150),
           Center(
@@ -60,36 +67,39 @@ class _LoginpageState extends State<Loginpage> {
               style: TextStyle(fontWeight: FontWeight(500)),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                fillColor: Colors.white,
-                filled: true,
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color.fromRGBO(212, 175, 55, 1),
-                    width: 3,
+          if (!isSignIn)
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: TextField(
+                controller: usernameController,
+                decoration: InputDecoration(
+                  fillColor: Colors.white,
+                  filled: true,
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color.fromRGBO(212, 175, 55, 1),
+                      width: 3,
+                    ),
                   ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(15)),
-                  borderSide: BorderSide(
-                    color: Color.fromRGBO(212, 175, 55, 1),
-                    width: 2,
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(15)),
+                    borderSide: BorderSide(
+                      color: Color.fromRGBO(212, 175, 55, 1),
+                      width: 2,
+                    ),
                   ),
-                ),
-                labelText: "Username",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(15)),
+                  labelText: "Username",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(15)),
+                  ),
                 ),
               ),
             ),
-          ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
               controller: emailController,
+              keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(
                 fillColor: Colors.white,
                 filled: true,
@@ -225,6 +235,7 @@ class _LoginpageState extends State<Loginpage> {
             ],
           ),
         ],
+      ),
       ),
     );
   }
